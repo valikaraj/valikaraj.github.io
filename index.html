@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valika Raj portfolio</title>
+<meta name="claude:search" content="Personal portfolio of an AI/ML engineer in soft pastel colours, with an interactive 3D cozy study header: a woman with headphones codes at her desk and, on each click, gets up and pins a skill sticky note on a corkboard. Scrolling reveals education, certifications, skills and a 3D koi animation. Includes a chatbot that answers questions about the engineer. Resume website, developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#0c1a23);--ink:light-dark(#1b2430,#eef3f5);--mute:light-dark(#4a5563,#a9bac4);
+--card:light-dark(#ffffff,#13283380);--line:light-dark(#eadfce,#24414f);
+--acc:light-dark(#d4695d,#f0a093);--onacc:light-dark(#fff,#1b2430);
+--b1:light-dark(#dcf1eb,#1c3533);--b2:light-dark(#fdf2d3,#34301f);--b3:light-dark(#fbe8e1,#3a2826);--b4:light-dark(#e9e5f6,#26243a);--b5:light-dark(#f9ddd3,#3a2522);
+--soft:light-dark(#ffffffb3,#ffffff12);--mint:light-dark(#bfe3da,#24413e);
+--sky1:light-dark(#f8cbbb,#1a2a3d);--sky2:light-dark(#fdebd0,#3a5672);--sun:light-dark(#fff4cf,#eef0e0);
+--m1:light-dark(#f2d3c9,#3d5a73);--m2:light-dark(#a8d8cc,#2e5560);--m2s:light-dark(#93cabd,#264953);--m3:light-dark(#bfe2b4,#284a3c);--m4:light-dark(#a9d49f,#1f3d2e);
+--snow:light-dark(#fffaf4,#dbe4ea);--road:light-dark(#7a7e8a,#3a3e48);--cloud:light-dark(#fffaf3,#55708a);
+--kurta:#f6d27e;--duppa:#e99ab9;--skin:#c08562;--hair:#2a1f1c;--scoot:#ec9a8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16.5px/1.6 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:12px}
+h3{font-size:21px}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(5vw,76px);padding-right:max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;max-width:62ch;color:inherit;opacity:.9;margin:0 0 28px}
+.scroll{overflow-x:auto}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);transition:background .3s,box-shadow .3s}
+nav.solid{background:light-dark(#fffaf3ee,#0c1a23ee);box-shadow:0 2px 18px #0002}
+nav b{font-family:'Fredoka';font-size:20px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:#ffffff55}
+/* hero */
+.hero{position:relative;height:max(600px,min(100svh,960px));overflow:hidden;background:light-dark(#f7dccf,#2a2438)}
+.hero.nogl{background:radial-gradient(circle at 70% 60%,light-dark(#d9f4ef,#24525a),transparent 60%),radial-gradient(circle at 20% 80%,light-dark(#a9ddd5,#123036),transparent 55%),light-dark(#bfe9e2,#17353b)}
+#desk{position:absolute;inset:0}
+#desk canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#ring{position:fixed;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid #fffc;box-shadow:0 0 0 6px #ffffff33;pointer-events:none;z-index:15;opacity:0;transition:opacity .2s}
+.htxt{position:relative;z-index:2;pointer-events:none;padding:clamp(96px,14vh,150px) max(5vw,16px) 0}
+.card{display:inline-block;max-width:600px;background:light-dark(#ffffffc2,#0c1a23b8);border-radius:28px;padding:clamp(20px,3vw,34px)}
+.card a,.card button{pointer-events:auto}
+.htxt h1{font-size:clamp(52px,8.5vw,104px);font-weight:700;letter-spacing:-.01em;line-height:1;color:light-dark(#173a38,#fff);text-shadow:0 4px 0 light-dark(#9fd8d0,#0c1a23)}
+.htxt h1 span{display:inline-block;animation:float 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.22s)}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+h2{font-weight:700;letter-spacing:-.01em}
+.htxt p{font-size:clamp(17px,2vw,21px);margin:14px 0 24px;color:light-dark(#2c4a48,#e5eef3);max-width:34ch;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;border:0;font:600 16px 'Nunito',sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:var(--onacc);box-shadow:0 6px 18px #d4695d33;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#ffffffcc;color:#1b2430;box-shadow:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1b2430;outline-offset:3px}
+#trail{position:fixed;right:34px;top:86px;bottom:40px;width:0;border-left:2px dashed light-dark(#d4695d55,#f0a09355);z-index:20;pointer-events:none}
+#trail i{position:absolute;left:-2px;top:0;width:2px;background:var(--acc);border-radius:2px;height:0}
+#plane{position:fixed;right:10px;top:70px;width:50px;height:50px;padding:0;border:0;background:none;cursor:pointer;z-index:21;will-change:transform;filter:drop-shadow(0 6px 8px #0003)}
+#plane svg{width:100%;height:100%;display:block}
+#plane .tip{position:absolute;right:56px;top:50%;transform:translateY(-50%);white-space:nowrap;background:light-dark(#fff,#1b2430);color:var(--ink);font:700 13px 'Nunito',sans-serif;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px #0002;opacity:0;transition:opacity .25s;pointer-events:none}
+#plane:hover .tip,#plane:focus-visible .tip,#plane.talk .tip{opacity:1}
+@media (max-width:640px){#trail{right:22px}#plane{right:0;width:42px;height:42px}}
+.hint{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);pointer-events:none;background:light-dark(#ffffffc2,#0c1a23b8);color:var(--ink);padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+/* journey road */
+#journey{position:relative}
+.petals{position:absolute;left:0;top:0;bottom:0;width:max(5vw,64px);z-index:5;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:0;will-change:transform}
+.petal svg{display:block;width:100%;animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-8px) rotate(-25deg)}to{transform:translateX(8px) rotate(30deg)}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(46px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.12s}.js .rv.d2{transition-delay:.24s}.js .rv.d3{transition-delay:.36s}
+/* education */
+#education{background:var(--b1)}
+.edu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.degree{background:var(--soft);border:2px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,40px)}
+.degree .big{font:800 clamp(64px,10vw,130px)/.9 'Fredoka',sans-serif;color:var(--acc)}
+.degree h3{font-size:clamp(24px,3vw,34px);margin:10px 0 6px}
+.degree p{margin:0;opacity:.9}
+.cap{width:100%;max-width:420px;justify-self:center}
+.cap .tassel{transform-origin:258px 120px;animation:swing 2.6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.small{font-size:15px;opacity:.85;margin-top:18px}
+/* certs */
+#certs{background:var(--b2)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.cert{background:var(--card);border-radius:22px;padding:22px;display:grid;gap:10px;box-shadow:0 8px 24px #1b24300d;transition:transform .25s}
+.cert:hover{transform:translateY(-6px) rotate(-.6deg)}
+.badge{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:800 18px 'Fredoka';color:#1b2430}
+.cert h3{font-size:19px}
+.cert .org{color:var(--mute);font-size:15px}
+.st{justify-self:start;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px}
+.st.done{background:var(--mint);color:var(--ink)}.st.prog{background:var(--b5);color:var(--ink)}.st.plan{background:var(--b4);color:var(--ink)}
+/* experience */
+#experience{background:var(--bg)}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,60px);margin:6px 0 34px}
+.stats b{display:block;font:800 clamp(40px,5vw,60px)/1 'Fredoka',sans-serif;color:var(--acc)}
+.stats span{display:block;font:500 15px 'Nunito';color:var(--mute);margin-top:6px}
+.jobs{display:grid;gap:20px}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,2.6vw,30px);transition:border-color .3s,box-shadow .3s,transform .3s}
+.job.hit{border-color:var(--acc);box-shadow:0 0 0 4px #d4695d26;transform:translateX(6px)}
+.job.dim{opacity:.45}
+.when{font-weight:700;color:var(--acc)}
+.job .co{font:700 22px/1.15 'Fredoka';margin:4px 0}
+.job .role{color:var(--mute);font-weight:600}
+.job ul{margin:0 0 12px;padding-left:20px}
+.job li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:light-dark(#f3ece0,#1d3744);color:var(--ink)}
+details summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:44px;display:flex;align-items:center}
+/* skills */
+#skills{background:var(--b3)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.grp{background:var(--card);border-radius:22px;padding:20px}
+.grp h3{font-size:18px;margin-bottom:12px}
+.skb{display:inline-block;font:500 14px 'Nunito';padding:6px 13px;margin:0 6px 8px 0;border-radius:99px;border:2px solid var(--line);color:var(--ink)}
+.skb:hover{border-color:var(--acc)}
+.skb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#skmsg{font-weight:600;min-height:28px;margin-bottom:14px}
+/* animation */
+#animation{background:var(--b4)}
+.anim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.stage{border-radius:24px;overflow:hidden;box-shadow:0 14px 34px #0002;background:#ffd98a}
+.stage{position:relative}
+#stage3d{aspect-ratio:4/3;width:100%;cursor:pointer;background:radial-gradient(circle at 50% 60%,light-dark(#d9f4ef,#24525a),light-dark(#a9ddd5,#123036))}
+#stage3d canvas{display:block;width:100%;height:100%}
+#sbub{position:absolute;left:16px;top:16px;background:#fff;color:#1b2430;font:700 17px 'Fredoka',sans-serif;padding:10px 16px;border-radius:18px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+#sbub.on{opacity:1;transform:none}
+.snd{display:inline-grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;vertical-align:middle;margin-left:4px;border:2px solid light-dark(#17353833,#ffffff44);background:transparent;color:inherit;cursor:pointer}
+.snd svg{width:22px;height:22px}.snd .on-i{display:none}.snd[aria-pressed=true] .on-i{display:inline}.snd[aria-pressed=true] .off-i{display:none}
+.snd[aria-pressed=true]{background:light-dark(#17353814,#ffffff1f)}
+.snd[aria-pressed=true] .wv{animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{to{opacity:.3}}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0 24px;padding:0;list-style:none}
+.feat li{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px}
+.puppet{transform-origin:200px 230px;transition:transform .3s}
+.jump .puppet{animation:jump .7s ease}
+@keyframes jump{30%{transform:translateY(-38px) rotate(-4deg)}60%{transform:translateY(0)}75%{transform:translateY(-10px)}}
+.arm{transform-origin:240px 210px;animation:wave 1.2s ease-in-out infinite alternate}
+.ear{transform-origin:176px 100px;animation:ear 2.4s ease-in-out infinite alternate}.ear.e2{transform-origin:224px 100px;animation-delay:-1.2s}
+@keyframes ear{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.float{animation:float 3s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-12px)}}
+@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(-55deg)}}
+.lid{animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.lid{transform-box:fill-box;transform-origin:center top}
+.hillA{animation:pan 18s ease-in-out infinite alternate}
+.hillB{animation:pan 12s ease-in-out infinite alternate-reverse}
+@keyframes pan{to{transform:translateX(-40px)}}
+/* contact */
+#contact{background:var(--b5)}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:10px}
+.ct a,.ct div{display:block;background:var(--soft);border-radius:20px;padding:20px;text-decoration:none;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.ct small{display:block;font-weight:500;opacity:.85;font-size:14px}
+footer{background:#1b2430;color:#cfd8de;padding:22px max(5vw,16px);font-size:14px;text-align:center}
+/* chat */
+#chatbtn{position:fixed;right:18px;bottom:18px;z-index:30}
+#chat{position:fixed;right:18px;bottom:78px;z-index:31;width:min(390px,calc(100vw - 36px));height:min(560px,calc(100svh - 110px));background:var(--bg);color:var(--ink);border-radius:24px;box-shadow:0 20px 60px #0005;display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:all .25s}
+#chat.open{transform:none;opacity:1;pointer-events:auto}
+.chead{background:var(--mint);color:var(--ink);padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chead b{font-family:'Fredoka';font-size:18px}
+.chead small{display:block;opacity:.85;font-size:13px}
+.chead button{margin-left:auto;background:var(--soft);color:var(--ink);border:0;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:15px}
+.m.u{align-self:flex-end;background:var(--acc);color:var(--onacc);border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:light-dark(#f1ebe1,#1b3440);border-bottom-left-radius:6px}
+#sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+#sugg button{flex:none;font:500 13px 'Nunito';padding:8px 12px;min-height:36px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#cform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#q{flex:1;font:16px 'Nunito';padding:10px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+#q:focus{outline:none;border-color:var(--acc)}
+#cform .btn{padding:0 18px}
+@media(max-width:760px){
+ .edu,.anim,.job{grid-template-columns:minmax(0,1fr)}
+ .band{padding-left:max(5vw,68px)}
+ nav .scroll{display:none}
+ .htxt p{max-width:24ch}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><b>Valika Raj</b>
+ <div class="scroll"><a href="#education">Education</a><a href="#certs">Certifications</a><a href="#skills">Skills</a><a href="#animation">AI animation</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero" id="top">
+<div id="desk" role="img" aria-label="A cozy 3D study: Valika at her desk with headphones, coding on a monitor and laptop. Clicking makes her get up and pin a sticky note with one of her skills on the corkboard."></div>
+<div class="htxt">
+ <div class="card">
+  <h1 aria-label="Valika Raj"><span style="--i:0">V</span><span style="--i:1">a</span><span style="--i:2">l</span><span style="--i:3">i</span><span style="--i:4">k</span><span style="--i:5">a</span> <span style="--i:7">R</span><span style="--i:8">a</span><span style="--i:9">j</span></h1>
+  <p>AI/ML engineer building agentic AI and machine learning pipelines.</p>
+  <a class="btn" href="#education">Start the journey</a>
+  <button class="btn ghost" type="button" id="askTop">Ask my AI</button>
+ </div>
+</div>
+<div class="hint">Click anywhere and she'll pin a skill on the board</div>
+</header>
+
+<div id="trail" aria-hidden="true"><i></i></div>
+<button id="plane" type="button" aria-label="Fly to the next section"><span class="tip">Scroll down, I'll fly with you</span><svg viewBox="0 0 64 64"><path d="M32 60 6 6l26 12 26-12z" fill="#fff2a8"/><path d="M32 60 32 18 58 6z" fill="#f2df7e"/><path d="M32 60 6 6l26 12" fill="none" stroke="#d9c56a" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 18v42" stroke="#c9b45a" stroke-width="1.5"/></svg></button>
+<main id="journey">
+ <div class="petals" aria-hidden="true"><div class="petal" style="left:8%;width:18px"><svg viewBox="0 0 20 30"><path d="M10 1 C17 8 18 20 10 29 C2 20 3 8 10 1Z" fill="#f7b9cb"/><path d="M10 5 C11 12 11 20 10 26" stroke="#fff8" stroke-width="1.2" fill="none"/></svg></div><div class="petal" style="left:30%;width:14px"><svg viewBox="0 0 20 30"><path d="M10 1 C17 8 18 20 10 29 C2 20 3 8 10 1Z" fill="#fbd5e0"/><path d="M10 5 C11 12 11 20 10 26" stroke="#fff8" stroke-width="1.2" fill="none"/></svg></div><div class="petal" style="left:14%;width:22px"><svg viewBox="0 0 20 30"><path d="M10 1 C17 8 18 20 10 29 C2 20 3 8 10 1Z" fill="#f4a7b9"/><path d="M10 5 C11 12 11 20 10 26" stroke="#fff8" stroke-width="1.2" fill="none"/></svg></div><div class="petal" style="left:36%;width:12px"><svg viewBox="0 0 20 30"><path d="M10 1 C17 8 18 20 10 29 C2 20 3 8 10 1Z" fill="#f7b9cb"/><path d="M10 5 C11 12 11 20 10 26" stroke="#fff8" stroke-width="1.2" fill="none"/></svg></div><div class="petal" style="left:20%;width:16px"><svg viewBox="0 0 20 30"><path d="M10 1 C17 8 18 20 10 29 C2 20 3 8 10 1Z" fill="#fbd5e0"/><path d="M10 5 C11 12 11 20 10 26" stroke="#fff8" stroke-width="1.2" fill="none"/></svg></div><div class="petal" style="left:4%;width:13px"><svg viewBox="0 0 20 30"><path d="M10 1 C17 8 18 20 10 29 C2 20 3 8 10 1Z" fill="#f4a7b9"/><path d="M10 5 C11 12 11 20 10 26" stroke="#fff8" stroke-width="1.2" fill="none"/></svg></div></div>
+
+ <section class="band" id="education">
+  <div class="wrap edu">
+   <div>
+    <h2 class="rv">First stop: my Master's</h2>
+    <p class="lead rv d1">Where data became my craft: large-scale data systems, analytics and machine learning.</p>
+    <div class="degree rv d2">
+     <div class="big">M.S.</div>
+     <h3>Big Data Analytics</h3>
+     <p>University of Central Missouri, USA · Aug 2022 – May 2024</p>
+    </div>
+    
+   </div>
+   <svg class="cap rv d2" viewBox="0 0 400 320" aria-label="Graduation cap">
+    <ellipse cx="200" cy="296" rx="140" ry="14" fill="#0003"/>
+    <path d="M110 150 L110 220 C110 252 290 252 290 220 L290 150Z" fill="#1b2430"/>
+    <path d="M110 150 L110 170 C150 190 250 190 290 170 L290 150Z" fill="#0d141c"/>
+    <path d="M200 60 L380 125 L200 190 L20 125Z" fill="#26323f"/>
+    <path d="M200 60 L380 125 L200 140 L20 125Z" fill="#33424f"/>
+    <circle cx="200" cy="125" r="9" fill="#ffd23f"/>
+    <g class="tassel"><path d="M200 125 L258 120 L262 214" stroke="#ffd23f" stroke-width="5" fill="none"/><path d="M252 210 h20 l6 46 h-32z" fill="#ffd23f"/></g>
+    <g fill="#ffd23f"><path d="M60 60 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6z"/><path d="M340 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/></g>
+   </svg>
+  </div>
+ </section>
+
+ <section class="band" id="certs">
+  <div class="wrap">
+   <h2 class="rv">Next stop: certifications</h2>
+   <p class="lead rv d1">Credentials earned and on the road for AI/ML engineering.</p>
+   <div class="certs" id="certlist"></div>
+  </div>
+ </section>
+
+ <section class="band" id="skills">
+  <div class="wrap">
+   <h2 class="rv">My toolkit</h2>
+   <p class="lead rv d1">The tools I use to build AI and ML products.</p>
+   <div class="sk" id="sk"></div>
+  </div>
+ </section>
+
+ <section class="band" id="animation">
+  <div class="wrap anim">
+   <div>
+    <h2 class="rv">AI animation</h2>
+    <p class="lead rv d1">I built a Python 2D animation engine that turns a written story into a finished, narrated video in two languages.</p>
+    <ul class="feat rv d2">
+     <li>Puppet rigs with expressive cartoon faces</li>
+     <li>Camera moves, close-ups and parallax sets</li>
+     <li>AI voice acting with ElevenLabs</li>
+     <li>AI-generated background music</li>
+     <li>Subtitles and bilingual narration</li>
+     <li>Auto-cut vertical promo Shorts</li>
+    </ul>
+    <button class="btn rv d3" id="action" type="button">Action!</button>
+    <a class="btn ghost rv d3" href="https://github.com/valikaraj/ai-story-engine" target="_blank" rel="noopener">View the code on GitHub</a>
+   </div>
+   <div class="stage rv d2">
+    <div id="stage3d" role="img" aria-label="A small 3D koi pond; press Action to make the golden koi leap"></div><div id="sbub"><span id="sbtxt">Hi there!</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="contact">
+  <div class="wrap">
+   <h2 class="rv">Let's build something</h2>
+   <p class="lead rv d1">Open to AI/ML engineering roles and agentic AI projects. Say hello, or ask my AI assistant anything about my work.</p>
+   <div class="ct rv d2">
+    <a href="mailto:rajvalika96@gmail.com"><small>Email</small>rajvalika96@gmail.com</a>
+    <a href="tel:+15103249281"><small>Phone</small>(510) 324-9281</a>
+    <a href="https://github.com/valikaraj" target="_blank" rel="noopener"><small>GitHub</small>github.com/valikaraj</a>
+    <div><small>AI assistant</small><button class="btn ghost" type="button" id="askBottom">Ask my AI</button></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>© 2026 Valika Raj · Designed and built with an AI-assisted workflow</footer>
+
+<button class="btn" id="chatbtn" type="button" aria-expanded="false" aria-controls="chat">Ask my AI</button>
+<section id="chat" aria-label="Chat with Valika's AI assistant">
+ <div class="chead"><div><b>Valika's AI assistant</b><small id="cmode">Ask about my skills, education and projects</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
+ <div id="log" aria-live="polite"></div>
+ <div id="sugg"></div>
+ <form id="cform"><input id="q" autocomplete="off" placeholder="Ask me anything…" aria-label="Your question"><button class="btn" type="submit">Send</button></form>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
+/* ---------- data ---------- */
+const CERTS=[
+ {n:'AI Fluency: Framework & Foundations',o:'Anthropic Academy · certificate of completion',s:'done',l:'Completed',c:'#e3a08a',a:'AI'},
+ {n:'AWS Certified AI Practitioner',o:'Amazon Web Services',s:'prog',l:'In progress · Jan 2027',c:'#f2b366',a:'AWS'},
+ {n:'Azure AI Apps and Agents Developer Associate (AI-103)',o:'Microsoft',s:'plan',l:'Planned · Jan 2027',c:'#7fb2e0',a:'AZ'},
+ {n:'AWS Certified Machine Learning Engineer – Associate',o:'Amazon Web Services',s:'plan',l:'Planned · Feb 2027',c:'#8c96a6',a:'ML'},
+ {n:'AWS Certified Generative AI Developer – Professional',o:'Amazon Web Services',s:'plan',l:'Planned · Apr 2027',c:'#86c2b5',a:'GEN'}
+];
+const SKILLS=[
+ ['Machine learning',['Python','scikit-learn','pandas','NumPy','Azure ML','Feature engineering','Model evaluation']],
+ ['Agentic AI and LLMs',['Claude Agent SDK','OpenAI Agents SDK','LangGraph','MCP','RAG','Prompt engineering','LLM evaluation']],
+ ['AI-assisted development',['Claude Code','Cursor','GitHub Copilot']],
+ ['AI animation',['Python animation engine','ElevenLabs voices','AI music','Subtitles']],
+ ['Cloud and DevOps',['AWS','Amazon EKS','Azure AKS','Docker','Terraform','Helm','OpenShift']],
+ ['Backend and frontend',['.NET 8','C#','ASP.NET MVC','React','Angular','SQL Server','Azure Service Bus','SignalR']]
+];
+
+/* ---------- render ---------- */
+$('#certlist').innerHTML=CERTS.map((c,i)=>`<article class="cert rv d${i%4}"><div class="badge" style="background:${c.c}">${esc(c.a)}</div><h3>${esc(c.n)}</h3><div class="org">${esc(c.o)}</div><span class="st ${c.s}">${esc(c.l)}</span></article>`).join('');
+$('#sk').innerHTML=SKILLS.map(([g,l],i)=>`<div class="grp rv d${i%3}"><h3>${esc(g)}</h3>${l.map(s=>`<span class="skb">${esc(s)}</span>`).join('')}</div>`).join('');
+
+/* reveal */
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ $$('.rv').forEach(el=>io.observe(el));
+}else $$('.rv').forEach(el=>el.classList.add('in'));
+
+/* nav + lotus petals drifting down the page edge */
+const journey=$('#journey'), nav=$('#nav'), petals=$$('.petal').map((el,i)=>({el,k:.35+((i*37)%10)/14,off:i*.17,sp:14+i*5}));
+let ptime=0, plast=0, pvis=true;
+function petalsFrame(now){
+ const dt=plast?Math.min(.05,(now-plast)/1000):0; plast=now; ptime+=reduce?0:dt;
+ const r=journey.getBoundingClientRect(), H=r.height;
+ for(const p of petals){ const y=((-r.top*p.k + p.off*H + ptime*p.sp) % H + H) % H; p.el.style.transform=`translateY(${y.toFixed(0)}px)`; }
+ if(pvis&&!reduce) requestAnimationFrame(petalsFrame); else plast=0;
+}
+new IntersectionObserver(es=>{const was=pvis; pvis=es[0].isIntersecting; if(pvis&&!was) requestAnimationFrame(petalsFrame);}).observe(journey);
+requestAnimationFrame(petalsFrame);
+if(reduce) addEventListener('scroll',()=>requestAnimationFrame(petalsFrame),{passive:true});
+const navUp=()=>nav.classList.toggle('solid',scrollY>60);
+addEventListener('scroll',navUp,{passive:true}); navUp();
+
+/* ---------- paper plane: glides down the page as you scroll ---------- */
+{
+ const plane=$('#plane'), bar=$('#trail i'), tip=plane.querySelector('.tip'), svg=plane.querySelector('svg');
+ const secs=[...document.querySelectorAll('main section[id]')];
+ const label=id=>({education:'Education',certs:'Certifications',skills:'Skills',animation:'AI animation',contact:'Contact'})[id]||id;
+ let y=0, tilt=0, lastY=scrollY, vel=0, raf=0, talkT=0;
+ const prog=()=>{const m=document.documentElement.scrollHeight-innerHeight;return m>0?Math.min(1,Math.max(0,scrollY/m)):0};
+ function tick(t){
+  raf=0;
+  const top=70, bot=innerHeight-110, target=top+(bot-top)*prog();
+  vel+=((scrollY-lastY)-vel)*0.25; lastY=scrollY;
+  y+=(target-y)*(reduce?1:0.12);
+  tilt+=((Math.max(-40,Math.min(40,-vel*1.2)))-tilt)*0.15;
+  const sway=reduce?0:Math.sin(t/600)*4;
+  plane.style.transform=`translateY(${(y-top).toFixed(1)}px)`; svg.style.transform=`translateX(${sway.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+  bar.style.height=Math.max(0,y+25-86).toFixed(1)+'px';
+  if(Math.abs(target-y)>0.5||Math.abs(vel)>0.3||Math.abs(tilt)>0.3) raf=requestAnimationFrame(tick);
+ }
+ const kickP=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ const next=()=>secs.find(s=>s.getBoundingClientRect().top>innerHeight*0.35);
+ addEventListener('scroll',()=>{
+  kickP();
+  const n=next(); tip.textContent=n?'Next: '+label(n.id):'Back to the top';
+  plane.classList.add('talk'); clearTimeout(talkT); talkT=setTimeout(()=>plane.classList.remove('talk'),900);
+ },{passive:true});
+ addEventListener('resize',kickP);
+ plane.addEventListener('click',()=>{const n=next(); if(n) n.scrollIntoView({behavior:reduce?'auto':'smooth'}); else scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+ y=70; kickP();
+ if(!reduce){plane.classList.add('talk'); setTimeout(()=>plane.classList.remove('talk'),3500);}
+}
+
+/* ---------- chatbot ---------- */
+const FACTS=`Name: Valika Raj. Role: AI/ML Engineer.
+Contact: email rajvalika96@gmail.com, phone (510) 324-9281. GitHub: github.com/valikaraj (AI animation engine code: github.com/valikaraj/ai-story-engine).
+Education: Master of Science in Big Data Analytics, University of Central Missouri, USA, Aug 2022 - May 2024.
+Certifications: Completed: AI Fluency: Framework & Foundations (Anthropic Academy, certificate of completion). In progress, target January 2027: AWS Certified AI Practitioner. Planned: Microsoft Azure AI Apps and Agents Developer Associate (AI-103), Jan 2027; AWS Certified Machine Learning Engineer - Associate, Feb 2027; AWS Certified Generative AI Developer - Professional, Apr 2027.
+Skills: ${SKILLS.map(([g,l])=>g+': '+l.join(', ')).join('; ')}. Also JavaScript, TypeScript, PostgreSQL, Kubernetes, Jenkins, Azure DevOps, CI/CD, Sumo Logic, Application Insights, Agile/Scrum.
+AI animation project: built a Python 2D animation engine that turns a written story into a finished narrated video in two languages: puppet rigs with expressive cartoon faces, camera moves and close-ups, parallax sets, particle effects, AI voice acting with ElevenLabs, AI-generated background music, subtitles, and automatic vertical promo Shorts.`;
+const SYS=`You are the friendly AI assistant on Valika Raj's portfolio website. Answer visitors' questions (often recruiters) about Valika using ONLY the facts below. Speak about Valika in the third person, warmly and professionally, in 1-4 short sentences or a short list. Plain text only, no markdown headings or asterisks. Never talk about work history, employers, past jobs or years of experience, and never offer to share them or ask the visitor about them. If asked, say kindly that this site focuses on Valika's skills, education, certifications and projects, and offer to tell them about one of those. If a question is about anything else that the facts do not cover (salary, visa, availability, personal life, or anything you are unsure of), reply with: \"Sorry, I don't have that information. Please contact Valika directly at rajvalika96@gmail.com or (510) 324-9281.\" Never guess. Never invent employers, projects, numbers or certifications. If asked something unrelated to Valika, briefly steer back.\n\nFACTS:\n${FACTS}`;
+
+const FALL=[
+ [/(master|degree|educat|study|universit|college)/i,'Valika holds a Master of Science in Big Data Analytics from the University of Central Missouri (Aug 2022 – May 2024).'],
+ [/(cert|aws|azure|credential)/i,'Valika completed Anthropic Academy\'s AI Fluency: Framework & Foundations. In progress: AWS Certified AI Practitioner (Jan 2027). Planned: Azure AI Apps and Agents Developer Associate (AI-103), AWS Machine Learning Engineer – Associate and AWS Generative AI Developer – Professional during 2027.'],
+ [/(agent|mcp|llm|langgraph|claude|rag|genai|gen ai)/i,'Valika builds agentic AI with Claude Agent SDK, OpenAI Agents SDK and LangGraph, and writes MCP servers and reusable agent tools that connect AI agents to enterprise systems and APIs.'],
+ [/(anim|video|story|voice|eleven)/i,'Valika built a Python 2D animation engine that turns a written story into a narrated, bilingual video: expressive puppet characters, camera moves, AI voices with ElevenLabs, AI music, subtitles and auto-cut vertical Shorts. The code is on GitHub: github.com/valikaraj/ai-story-engine'],
+ [/(skill|stack|tech|language|tool|python|ml|machine)/i,'Core skills: Python, scikit-learn, pandas and NumPy for ML; Claude Agent SDK, LangGraph and MCP for agentic AI; AWS, Azure, Docker, Kubernetes, Terraform and Helm for cloud; plus .NET, C#, React, Angular and SQL.'],
+ [/(contact|email|phone|reach|hire|call)/i,'You can reach Valika at rajvalika96@gmail.com or (510) 324-9281.']
+];
+FALL.unshift(
+ [/(experience|years|employ|company|companies|worked|job|career|work history|previous|past role|resume)/i,"This site focuses on Valika's skills, education, certifications and projects. Ask me about any of those!"],
+ [/^\s*(hi|hii+|hello|hey|namaste|good (morning|afternoon|evening))\b/i,"Hi! I can tell you about Valika's AI/ML skills, her Master's in Big Data Analytics, her certifications or her AI animation project. What would you like to know?"],
+ [/(who is|about (her|valika)|introduce|summary|tell me about valika)/i,"Valika Raj is an AI/ML engineer who builds agentic AI (Claude Agent SDK, LangGraph, MCP) and machine learning pipelines in Python, on AWS and Azure. She holds a Master's in Big Data Analytics and built her own AI animation engine."],
+ [/(github|code|repo|project|portfolio|built|build)/i,"Her main public project is the AI Story Engine, a Python engine that turns a story script into a narrated, bilingual animated video with AI voices and AI music: github.com/valikaraj/ai-story-engine"],
+ [/(why|hire|strength|good fit|stand out)/i,"Valika combines hands-on agentic AI (agents, tool calling, MCP servers) with solid ML engineering in Python and cloud deployment on AWS and Azure, plus a creative streak shown in her AI animation engine."]
+);
+const fallback=q=>{for(const [re,a] of FALL) if(re.test(q)) return a; return "Sorry, I don't have that information. Please contact Valika directly at rajvalika96@gmail.com or (510) 324-9281.";};
+const SUGG=['Who is Valika?','Her agentic AI skills','Which certifications?','Her AI animation project','How do I contact her?'];
+
+let msgs=[], sample=null, busy=false;
+const log=$('#log');
+function draw(){
+ log.innerHTML='';
+ msgs.forEach(m=>{const d=document.createElement('div');d.className='m '+(m.role==='user'?'u':'a');d.textContent=m.content;log.appendChild(d)});
+ log.scrollTop=log.scrollHeight;
+}
+function start(d){
+ msgs=Array.isArray(d?.msgs)&&d.msgs.length?d.msgs.filter(m=>m.content!=='…'):[{role:'assistant',content:"Hi! I'm Valika's AI assistant. Ask me about her AI/ML skills, education, certifications or projects."}];
+ draw();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+window.claude?.hot?.snapshot?.(()=>({msgs}));
+$('#sugg').innerHTML=SUGG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+
+window.claude?.use?.('sample').then(s=>{sample=s;if(s)$('#cmode').textContent='Powered by Claude · answers about Valika'}).catch(()=>{});
+
+async function ask(q){
+ q=q.trim(); if(!q||busy) return;
+ busy=true; msgs.push({role:'user',content:q}); msgs.push({role:'assistant',content:'…'}); draw();
+ const bubble=log.lastElementChild, slot=msgs[msgs.length-1];
+ let ans='';
+ if(sample){
+  try{
+   // conversation must alternate user/assistant and start with the visitor
+   let hist=msgs.slice(1,-1).filter(m=>m.content&&m.content!=='…').slice(-10);
+   while(hist.length&&hist[0].role!=='user') hist.shift();
+   const conv=[];
+   for(const m of hist){ if(conv.length&&conv[conv.length-1].role===m.role) conv[conv.length-1].content+='\n'+m.content; else conv.push({role:m.role,content:m.content}); }
+   if(!conv.length||conv[conv.length-1].role!=='user') conv.push({role:'user',content:q});
+   conv[0]={role:'user',content:SYS+'\n\nVisitor: '+conv[0].content};
+   const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),30000);
+   const r=await sample(conv,{cache:false,signal:ctl.signal,onText:({text})=>{if(text){bubble.textContent=text;log.scrollTop=log.scrollHeight}}});
+   clearTimeout(to);
+   ans=(r&&r.text||'').trim();
+  }catch(err){ console.warn('chat fell back:',err?.code||err); if(err?.code==='not_granted') sample=null; ans=fallback(q); }
+ } else {
+  await new Promise(r=>setTimeout(r,450)); ans=fallback(q);
+ }
+ slot.content=ans||fallback(q); busy=false; draw();
+}
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';ask(v)});
+
+const chat=$('#chat'), cb=$('#chatbtn');
+const openChat=o=>{chat.classList.toggle('open',o);cb.setAttribute('aria-expanded',o);cb.textContent=o?'Close chat':'Ask my AI';if(o)setTimeout(()=>$('#q').focus(),200)};
+cb.addEventListener('click',()=>openChat(!chat.classList.contains('open')));
+$('#cclose').addEventListener('click',()=>openChat(false));
+$('#askTop').addEventListener('click',()=>openChat(true));
+$('#askBottom').addEventListener('click',()=>openChat(true));
+addEventListener('keydown',e=>{if(e.key==='Escape')openChat(false)});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="pond.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>
