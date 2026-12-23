@@ -122,6 +122,16 @@ details summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:44px;
 #skmsg{font-weight:600;min-height:28px;margin-bottom:14px}
 /* animation */
 #animation{background:var(--b4)}
+#projects{background:var(--b1)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:22px;margin-top:22px}
+.proj{background:light-dark(#fff,#1b2430);border-radius:24px;overflow:hidden;box-shadow:0 12px 30px #0000001a;display:flex;flex-direction:column}
+.proj img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.proj .pb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:24px}
+.proj p{margin:0;color:var(--mute)}
+.proj ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;font-weight:700;background:var(--b1);color:var(--ink);border-radius:99px;padding:4px 10px}
+.proj .btn.ghost{background:var(--b4);color:var(--ink)}.proj .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .anim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
 .stage{border-radius:24px;overflow:hidden;box-shadow:0 14px 34px #0002;background:#ffd98a}
 .stage{position:relative}
@@ -189,7 +199,7 @@ footer{background:#1b2430;color:#cfd8de;padding:22px max(5vw,16px);font-size:14p
 </head>
 <body>
 <nav id="nav"><b>Valika Raj</b>
- <div class="scroll"><a href="#education">Education</a><a href="#certs">Certifications</a><a href="#skills">Skills</a><a href="#animation">AI animation</a><a href="#contact">Contact</a></div>
+ <div class="scroll"><a href="#education">Education</a><a href="#certs">Certifications</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#animation">AI animation</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -248,6 +258,30 @@ footer{background:#1b2430;color:#cfd8de;padding:22px max(5vw,16px);font-size:14p
    <h2 class="rv">My toolkit</h2>
    <p class="lead rv d1">The tools I use to build AI and ML products.</p>
    <div class="sk" id="sk"></div>
+  </div>
+ </section>
+
+ <section class="band" id="projects">
+  <div class="wrap">
+   <h2 class="rv">Projects</h2>
+   <p class="lead rv d1">Real apps I designed, built and deployed end to end.</p>
+   <div class="pgrid">
+    <article class="proj rv d2">
+     <img src="planner.png" alt="Family Planner showing one person's day, with each parent's local time next to every task" loading="lazy">
+     <div class="pb">
+      <h3>Family Planner</h3>
+      <p>An AI daily planner for people who look after parents living in another country.</p>
+      <ul>
+       <li>Type a sentence; Claude turns it into tasks in the right time zones</li>
+       <li>Email reminders and a morning plan for every family member</li>
+       <li>Daylight-saving-safe scheduling, covered by unit tests</li>
+       <li>Runs every minute on Cloudflare Workers with KV storage</li>
+      </ul>
+      <div class="tags"><span>TypeScript</span><span>Claude API</span><span>Structured outputs</span><span>Cloudflare Workers</span><span>Cron</span><span>Brevo email</span></div>
+      <div class="row"><a class="btn" href="https://parent-planner.parent-planner.workers.dev/demo" target="_blank" rel="noopener">Try the demo</a><a class="btn ghost" href="https://github.com/valikaraj/family-planner" target="_blank" rel="noopener">View the code</a></div>
+     </div>
+    </article>
+   </div>
   </div>
  </section>
 
@@ -349,7 +383,7 @@ addEventListener('scroll',navUp,{passive:true}); navUp();
 {
  const plane=$('#plane'), bar=$('#trail i'), tip=plane.querySelector('.tip'), svg=plane.querySelector('svg');
  const secs=[...document.querySelectorAll('main section[id]')];
- const label=id=>({education:'Education',certs:'Certifications',skills:'Skills',animation:'AI animation',contact:'Contact'})[id]||id;
+ const label=id=>({education:'Education',certs:'Certifications',skills:'Skills',projects:'Projects',animation:'AI animation',contact:'Contact'})[id]||id;
  let y=0, tilt=0, lastY=scrollY, vel=0, raf=0, talkT=0;
  const prog=()=>{const m=document.documentElement.scrollHeight-innerHeight;return m>0?Math.min(1,Math.max(0,scrollY/m)):0};
  function tick(t){
@@ -382,6 +416,7 @@ Contact: email rajvalika96@gmail.com, phone (510) 324-9281. GitHub: github.com/v
 Education: Master of Science in Big Data Analytics, University of Central Missouri, USA, Aug 2022 - May 2024.
 Certifications: Completed: AI Fluency: Framework & Foundations (Anthropic Academy, certificate of completion). In progress, target January 2027: AWS Certified AI Practitioner. Planned: Microsoft Azure AI Apps and Agents Developer Associate (AI-103), Jan 2027; AWS Certified Machine Learning Engineer - Associate, Feb 2027; AWS Certified Generative AI Developer - Professional, Apr 2027.
 Skills: ${SKILLS.map(([g,l])=>g+': '+l.join(', ')).join('; ')}. Also JavaScript, TypeScript, PostgreSQL, Kubernetes, Jenkins, Azure DevOps, CI/CD, Sumo Logic, Application Insights, Agile/Scrum.
+Family Planner project: an AI daily planner for adult children supporting parents who live in another country. Claude turns a typed sentence into tasks in the right time zones (structured outputs), every family member gets email reminders and a morning plan, scheduling is daylight-saving safe with unit tests, and it runs on Cloudflare Workers with KV storage and a cron trigger every minute. Live demo: parent-planner.parent-planner.workers.dev/demo, code: github.com/valikaraj/family-planner.
 AI animation project: built a Python 2D animation engine that turns a written story into a finished narrated video in two languages: puppet rigs with expressive cartoon faces, camera moves and close-ups, parallax sets, particle effects, AI voice acting with ElevenLabs, AI-generated background music, subtitles, and automatic vertical promo Shorts.`;
 const SYS=`You are the friendly AI assistant on Valika Raj's portfolio website. Answer visitors' questions (often recruiters) about Valika using ONLY the facts below. Speak about Valika in the third person, warmly and professionally, in 1-4 short sentences or a short list. Plain text only, no markdown headings or asterisks. Never talk about work history, employers, past jobs or years of experience, and never offer to share them or ask the visitor about them. If asked, say kindly that this site focuses on Valika's skills, education, certifications and projects, and offer to tell them about one of those. If a question is about anything else that the facts do not cover (salary, visa, availability, personal life, or anything you are unsure of), reply with: \"Sorry, I don't have that information. Please contact Valika directly at rajvalika96@gmail.com or (510) 324-9281.\" Never guess. Never invent employers, projects, numbers or certifications. If asked something unrelated to Valika, briefly steer back.\n\nFACTS:\n${FACTS}`;
 
@@ -397,7 +432,8 @@ FALL.unshift(
  [/(experience|years|employ|company|companies|worked|job|career|work history|previous|past role|resume)/i,"This site focuses on Valika's skills, education, certifications and projects. Ask me about any of those!"],
  [/^\s*(hi|hii+|hello|hey|namaste|good (morning|afternoon|evening))\b/i,"Hi! I can tell you about Valika's AI/ML skills, her Master's in Big Data Analytics, her certifications or her AI animation project. What would you like to know?"],
  [/(who is|about (her|valika)|introduce|summary|tell me about valika)/i,"Valika Raj is an AI/ML engineer who builds agentic AI (Claude Agent SDK, LangGraph, MCP) and machine learning pipelines in Python, on AWS and Azure. She holds a Master's in Big Data Analytics and built her own AI animation engine."],
- [/(github|code|repo|project|portfolio|built|build)/i,"Her main public project is the AI Story Engine, a Python engine that turns a story script into a narrated, bilingual animated video with AI voices and AI music: github.com/valikaraj/ai-story-engine"],
+ [/(planner|family|parent|caregiv|reminder|cloudflare|worker)/i,"Valika built Family Planner, an AI daily planner for people supporting parents in another country: Claude turns a sentence into time-zone aware tasks, and everyone gets email reminders and a morning plan. It runs on Cloudflare Workers. Demo: parent-planner.parent-planner.workers.dev/demo, code: github.com/valikaraj/family-planner"],
+ [/(github|code|repo|project|portfolio|built|build)/i,"Her projects: Family Planner, an AI planner for supporting parents far away (Claude + Cloudflare Workers, demo at parent-planner.parent-planner.workers.dev/demo, code at github.com/valikaraj/family-planner), and the AI Story Engine, a Python engine that turns a story into a narrated bilingual animated video (github.com/valikaraj/ai-story-engine)."],
  [/(why|hire|strength|good fit|stand out)/i,"Valika combines hands-on agentic AI (agents, tool calling, MCP servers) with solid ML engineering in Python and cloud deployment on AWS and Azure, plus a creative streak shown in her AI animation engine."]
 );
 const fallback=q=>{for(const [re,a] of FALL) if(re.test(q)) return a; return "Sorry, I don't have that information. Please contact Valika directly at rajvalika96@gmail.com or (510) 324-9281.";};
