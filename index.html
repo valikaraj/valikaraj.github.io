@@ -357,7 +357,7 @@ document.documentElement.classList.add('js');
 const CERTS=[
  {n:'AI Fluency: Framework & Foundations',o:'Anthropic Academy · certificate of completion',s:'done',l:'Completed',c:'#e3a08a',a:'AI'},
  {n:'AWS Certified AI Practitioner',o:'Amazon Web Services',s:'prog',l:'In progress · Jan 2027',c:'#f2b366',a:'AWS'},
- {n:'Azure AI Apps and Agents Developer Associate (AI-103)',o:'Microsoft',s:'plan',l:'Planned · Jan 2027',c:'#7fb2e0',a:'AZ'},
+ {n:'Azure AI Apps and Agents Developer Associate (AI-103)',o:'Microsoft',s:'prog',l:'In progress · Jan 2027',c:'#7fb2e0',a:'AZ'},
  {n:'AWS Certified Machine Learning Engineer – Associate',o:'Amazon Web Services',s:'plan',l:'Planned · Feb 2027',c:'#8c96a6',a:'ML'},
  {n:'AWS Certified Generative AI Developer – Professional',o:'Amazon Web Services',s:'plan',l:'Planned · Apr 2027',c:'#86c2b5',a:'GEN'}
 ];
@@ -430,7 +430,7 @@ addEventListener('scroll',navUp,{passive:true}); navUp();
 const FACTS=`Name: Valika Raj. Role: AI/ML Engineer.
 Contact: email rajvalika96@gmail.com, phone (510) 324-9281. GitHub: github.com/valikaraj (AI animation engine code: github.com/valikaraj/ai-story-engine).
 Education: Master of Science in Big Data Analytics, University of Central Missouri, USA, Aug 2022 - May 2024.
-Certifications: Completed: AI Fluency: Framework & Foundations (Anthropic Academy, certificate of completion). In progress, target January 2027: AWS Certified AI Practitioner. Planned: Microsoft Azure AI Apps and Agents Developer Associate (AI-103), Jan 2027; AWS Certified Machine Learning Engineer - Associate, Feb 2027; AWS Certified Generative AI Developer - Professional, Apr 2027.
+Certifications: Completed: AI Fluency: Framework & Foundations (Anthropic Academy, certificate of completion). In progress, target January 2027: AWS Certified AI Practitioner; Microsoft Azure AI Apps and Agents Developer Associate (AI-103). Planned: AWS Certified Machine Learning Engineer - Associate, Feb 2027; AWS Certified Generative AI Developer - Professional, Apr 2027.
 Skills: ${SKILLS.map(([g,l])=>g+': '+l.join(', ')).join('; ')}. Also JavaScript, TypeScript, PostgreSQL, Kubernetes, Jenkins, Azure DevOps, CI/CD, Sumo Logic, Application Insights, Agile/Scrum.
 Social Media Manager project: an AI agent (Claude Managed Agents) that pulls a YouTube channel's real data through an MCP server Valika built, analyses it in Python, makes charts, and writes a report on what is working, where the content is weak, what viewers say, new video ideas and a 30-day plan. A grader checks each report against a rubric. Web app (bring your own Anthropic key): social-media-manager.parent-planner.workers.dev, code: github.com/valikaraj/social-media-manager-agent.
 Family Planner project: an AI daily planner for adult children supporting parents who live in another country. Claude turns a typed sentence into tasks in the right time zones (structured outputs), every family member gets email reminders and a morning plan, scheduling is daylight-saving safe with unit tests, and it runs on Cloudflare Workers with a D1 database and a cron trigger every minute; any family can sign up with a family name and family password and gets a private family planner. Live demo: parent-planner.parent-planner.workers.dev/demo, code: github.com/valikaraj/family-planner.
@@ -439,7 +439,7 @@ const SYS=`You are the friendly AI assistant on Valika Raj's portfolio website. 
 
 const FALL=[
  [/(master|degree|educat|study|universit|college)/i,'Valika holds a Master of Science in Big Data Analytics from the University of Central Missouri (Aug 2022 – May 2024).'],
- [/(cert|aws|azure|credential)/i,'Valika completed Anthropic Academy\'s AI Fluency: Framework & Foundations. In progress: AWS Certified AI Practitioner (Jan 2027). Planned: Azure AI Apps and Agents Developer Associate (AI-103), AWS Machine Learning Engineer – Associate and AWS Generative AI Developer – Professional during 2027.'],
+ [/(cert|aws|azure|credential)/i,'Valika completed Anthropic Academy\'s AI Fluency: Framework & Foundations. In progress: AWS Certified AI Practitioner and Azure AI Apps and Agents Developer Associate (AI-103), both targeted for January 2027. Planned: AWS Machine Learning Engineer – Associate and AWS Generative AI Developer – Professional during 2027.'],
  [/(agent|mcp|llm|langgraph|claude|rag|genai|gen ai)/i,'Valika builds agentic AI with Claude Agent SDK, OpenAI Agents SDK and LangGraph, and writes MCP servers and reusable agent tools that connect AI agents to enterprise systems and APIs.'],
  [/(anim|video|story|voice|eleven)/i,'Valika built a Python 2D animation engine that turns a written story into a narrated, bilingual video: expressive puppet characters, camera moves, AI voices with ElevenLabs, AI music, subtitles and auto-cut vertical Shorts. The code is on GitHub: github.com/valikaraj/ai-story-engine'],
  [/(skill|stack|tech|language|tool|python|ml|machine)/i,'Core skills: Python, scikit-learn, pandas and NumPy for ML; Claude Agent SDK, LangGraph and MCP for agentic AI; AWS, Azure, Docker, Kubernetes, Terraform and Helm for cloud; plus .NET, C#, React, Angular and SQL.'],
